@@ -1,0 +1,23 @@
+{
+  "_aviso": "DATOS DE PRUEBA. Los textos introductorios son provisorios (TODO: reescribir con información real).",
+  "localidades": [
+    {
+      "nombre": "Morón",
+      "slug": "moron",
+      "partido": "Morón",
+      "intro": "Morón es una de las localidades más transitadas del oeste del Gran Buenos Aires. Acá vas a encontrar las residencias geriátricas con las que trabajamos en la zona, con sus servicios y su contacto directo."
+    },
+    {
+      "nombre": "El Palomar",
+      "slug": "el-palomar",
+      "partido": "Morón",
+      "intro": "El Palomar es una zona tranquila y residencial del partido de Morón. Mirá las residencias con las que trabajamos en El Palomar y escribiles directo por WhatsApp."
+    },
+    {
+      "nombre": "Ramos Mejía",
+      "slug": "ramos-mejia",
+      "partido": "La Matanza",
+      "intro": "Ramos Mejía, en el partido de La Matanza, tiene muy buena conexión con el resto del oeste. Estas son las residencias geriátricas con las que trabajamos en la zona."
+    }
+  ]
+}

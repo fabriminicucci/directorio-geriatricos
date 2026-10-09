@@ -1,0 +1,119 @@
+{
+  "_aviso": "DATOS DE PRUEBA INVENTADOS. Nombres, direcciones y teléfonos son ficticios (los números 11 0000-00XX no existen). Las coordenadas son aproximadas al centro de cada localidad. TODO: reemplazar por datos reales con autorización de cada residencia.",
+  "geriatricos": [
+    {
+      "id": 1,
+      "nombre": "Residencia Los Aromos (prueba)",
+      "slug": "residencia-los-aromos",
+      "localidad": "Morón",
+      "localidad_slug": "moron",
+      "direccion": "Calle Ficticia 100, Morón",
+      "telefonoVisible": "11 0000-0001",
+      "whatsapp": "5491100000001",
+      "descripcion": "Residencia de prueba con habitaciones luminosas y jardín. Texto inventado para probar el diseño.",
+      "servicios": ["Enfermería 24 horas", "Comidas incluidas", "Habitaciones individuales"],
+      "domicilio": false,
+      "fotos": [
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de la fachada de Residencia Los Aromos" },
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del jardín de Residencia Los Aromos" }
+      ],
+      "lat": -34.6534,
+      "lng": -58.6198
+    },
+    {
+      "id": 2,
+      "nombre": "Hogar Las Glicinas (prueba)",
+      "slug": "hogar-las-glicinas",
+      "localidad": "Morón",
+      "localidad_slug": "moron",
+      "direccion": "Avenida Inventada 2200, Morón",
+      "telefonoVisible": "11 0000-0002",
+      "whatsapp": "5491100000002",
+      "descripcion": "Hogar de prueba con atención personalizada y servicio a domicilio. Texto inventado para probar el diseño.",
+      "servicios": ["Servicio a domicilio", "Enfermería 24 horas", "Comidas incluidas"],
+      "domicilio": true,
+      "fotos": [
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del frente de Hogar Las Glicinas" },
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del comedor de Hogar Las Glicinas" }
+      ],
+      "lat": -34.6501,
+      "lng": -58.6150
+    },
+    {
+      "id": 3,
+      "nombre": "Residencia El Ceibo (prueba)",
+      "slug": "residencia-el-ceibo",
+      "localidad": "El Palomar",
+      "localidad_slug": "el-palomar",
+      "direccion": "Pasaje Ejemplo 450, El Palomar",
+      "telefonoVisible": "11 0000-0003",
+      "whatsapp": "5491100000003",
+      "descripcion": "Residencia de prueba en una zona tranquila, con patio y actividades recreativas. Texto inventado para probar el diseño.",
+      "servicios": ["Comidas incluidas", "Habitaciones individuales", "Actividades recreativas"],
+      "domicilio": false,
+      "fotos": [
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del patio de Residencia El Ceibo" },
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de una habitación de Residencia El Ceibo" }
+      ],
+      "lat": -34.6110,
+      "lng": -58.5985
+    },
+    {
+      "id": 4,
+      "nombre": "Casa de Descanso Los Tilos (prueba)",
+      "slug": "casa-de-descanso-los-tilos",
+      "localidad": "El Palomar",
+      "localidad_slug": "el-palomar",
+      "direccion": "Calle Demo 789, El Palomar",
+      "telefonoVisible": "11 0000-0004",
+      "whatsapp": "5491100000004",
+      "descripcion": "Casa de descanso de prueba con enfermería y atención a domicilio. Texto inventado para probar el diseño.",
+      "servicios": ["Servicio a domicilio", "Enfermería 24 horas"],
+      "domicilio": true,
+      "fotos": [
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de la entrada de Casa de Descanso Los Tilos" },
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de la sala de estar de Casa de Descanso Los Tilos" }
+      ],
+      "lat": -34.6075,
+      "lng": -58.6020
+    },
+    {
+      "id": 5,
+      "nombre": "Residencia Jacarandá (prueba)",
+      "slug": "residencia-jacaranda",
+      "localidad": "Ramos Mejía",
+      "localidad_slug": "ramos-mejia",
+      "direccion": "Calle Imaginaria 1500, Ramos Mejía",
+      "telefonoVisible": "11 0000-0005",
+      "whatsapp": "5491100000005",
+      "descripcion": "Residencia de prueba cerca del centro, con habitaciones individuales y compartidas. Texto inventado para probar el diseño.",
+      "servicios": ["Habitaciones individuales", "Comidas incluidas", "Enfermería 24 horas"],
+      "domicilio": false,
+      "fotos": [
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de la fachada de Residencia Jacarandá" },
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del living de Residencia Jacarandá" }
+      ],
+      "lat": -34.6415,
+      "lng": -58.5650
+    },
+    {
+      "id": 6,
+      "nombre": "Hogar Santa Rita (prueba)",
+      "slug": "hogar-santa-rita",
+      "localidad": "Ramos Mejía",
+      "localidad_slug": "ramos-mejia",
+      "direccion": "Avenida Prueba 3300, Ramos Mejía",
+      "telefonoVisible": "11 0000-0006",
+      "whatsapp": "5491100000006",
+      "descripcion": "Hogar de prueba con servicio a domicilio y comidas caseras. Texto inventado para probar el diseño.",
+      "servicios": ["Servicio a domicilio", "Comidas incluidas"],
+      "domicilio": true,
+      "fotos": [
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del frente de Hogar Santa Rita" },
+        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del jardín de Hogar Santa Rita" }
+      ],
+      "lat": -34.6450,
+      "lng": -58.5600
+    }
+  ]
+}

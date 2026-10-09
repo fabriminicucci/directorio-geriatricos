@@ -1,0 +1,81 @@
+---
+// Buscador de localidades.
+// Sin JS: el formulario envía a /geriatricos/ (listado de todas las localidades).
+// <datalist> da un autocompletado nativo con las localidades del JSON (sin JS).
+// TODO (fase 3): JS que normaliza el texto y redirige a /geriatricos/[localidad]/.
+import { localidades } from '../lib/datos';
+---
+
+<form class="buscador" action="/geriatricos/" method="get" role="search">
+  <label for="buscador-localidad" class="buscador__label">¿En qué localidad buscás?</label>
+  <div class="buscador__fila">
+    <input
+      id="buscador-localidad"
+      name="localidad"
+      type="text"
+      list="buscador-opciones"
+      autocomplete="off"
+      placeholder="Ej: Morón"
+      maxlength="60"
+      aria-describedby="buscador-mensaje"
+    />
+    <button class="boton" type="submit">Buscar</button>
+  </div>
+  <datalist id="buscador-opciones">
+    {localidades.map((l) => <option value={l.nombre} />)}
+  </datalist>
+  {/* Acá aparecen los mensajes del buscador (lectores de pantalla los anuncian). */}
+  <p id="buscador-mensaje" class="buscador__mensaje" aria-live="polite"></p>
+</form>
+
+<style>
+  .buscador {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 1.25rem;
+    box-shadow: var(--sombra);
+  }
+
+  .buscador__label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .buscador__fila {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .buscador input {
+    min-height: 52px;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    font: inherit;
+    font-size: 1.1rem;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+  }
+
+  .buscador input:focus-visible {
+    border-color: var(--azul);
+  }
+
+  .buscador__mensaje:empty {
+    display: none;
+  }
+
+  .buscador__mensaje {
+    margin: 0.75rem 0 0;
+  }
+
+  @media (min-width: 480px) {
+    .buscador__fila {
+      flex-direction: row;
+    }
+  }
+</style>

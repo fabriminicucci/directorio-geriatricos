@@ -1,0 +1,16 @@
+# Build de Astro
+dist/
+.astro/
+
+# Dependencias
+node_modules/
+
+# Variables de entorno: NUNCA se suben (claves de Supabase)
+.env
+.env.*
+!.env.example
+
+# Logs y sistema
+npm-debug.log*
+.DS_Store
+Thumbs.db

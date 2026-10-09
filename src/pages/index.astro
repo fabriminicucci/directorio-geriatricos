@@ -1,0 +1,121 @@
+---
+// Inicio: título, buscador, atajos a cada localidad e imagen principal.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Buscador from '../components/Buscador.astro';
+import { localidades } from '../lib/datos';
+// TODO: reemplazar por la foto real (mín. 1600 px de ancho).
+// TODO: confirmar que tenemos derecho a usar la foto (licencia comercial si es de un banco de imágenes).
+import hero from '../assets/hero.jpg';
+---
+
+<Base
+  titulo="Geriátricos en Gran Buenos Aires | fscuidadomayor"
+  descripcion="Encontrá residencias geriátricas en Morón, El Palomar y Ramos Mejía. Mirá sus servicios y contactalas directo por WhatsApp, sin intermediarios."
+>
+  <section class="hero contenedor">
+    <div class="hero__texto">
+      <h1>Encontrá el hogar ideal para tus seres queridos</h1>
+      <p class="hero__subtitulo">Buscá residencias geriátricas con las que trabajamos en tu zona</p>
+
+      <Buscador />
+
+      <nav class="atajos" aria-label="Localidades">
+        <h2 class="atajos__titulo">Localidades</h2>
+        <ul>
+          {localidades.map((l) => <li><a href={`/geriatricos/${l.slug}/`}>{l.nombre}</a></li>)}
+        </ul>
+      </nav>
+
+      <p class="hero__confianza">Te contactás directo con cada residencia, sin intermediarios.</p>
+    </div>
+
+    <div class="hero__imagen">
+      {/*
+        <Picture> genera AVIF y WebP en varios anchos (srcset) y el navegador elige el mejor.
+        Es lo primero que se ve: carga inmediata (eager) y prioridad alta.
+        width/height reservan el espacio y evitan saltos de diseño.
+      */}
+      <Picture
+        src={hero}
+        formats={['avif', 'webp']}
+        widths={[400, 640, 800, 1200, 1600]}
+        sizes="(min-width: 960px) 520px, 100vw"
+        width={1600}
+        height={1200}
+        alt="Adulta mayor y cuidadora sonriendo con el pulgar hacia arriba"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.5rem;
+    align-items: center;
+  }
+
+  .hero__subtitulo {
+    font-size: 1.2rem;
+    color: var(--texto-suave);
+    margin-bottom: 1.5rem;
+  }
+
+  .atajos {
+    margin-top: 1.25rem;
+  }
+
+  .atajos__titulo {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .atajos ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .atajos a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .atajos a:hover {
+    border-color: var(--azul);
+  }
+
+  .hero__confianza {
+    margin-top: 1.25rem;
+    font-weight: 600;
+  }
+
+  .hero__imagen :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radio);
+    border: 1px solid var(--borde);
+  }
+
+  /* Escritorio: texto y buscador a la izquierda, imagen a la derecha. */
+  @media (min-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr 520px;
+      gap: 3rem;
+      padding-block: 4rem;
+    }
+  }
+</style>

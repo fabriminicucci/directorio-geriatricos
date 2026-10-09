@@ -1,0 +1,215 @@
+---
+// Header compartido: logo + menú. En celular el menú se abre y cierra con un botón.
+// Sin JS el menú queda siempre visible (no se pierde la navegación).
+
+const links = [
+  { href: '/como-funciona/', texto: 'Cómo funciona' },
+  { href: '/quienes-somos/', texto: 'Quiénes somos' },
+  { href: '/contacto/', texto: 'Contacto' },
+];
+
+// Marca el ítem de la página actual (aria-current) para accesibilidad y estilo.
+const actual = Astro.url.pathname;
+const esActual = (href: string) => actual === href;
+---
+
+<header class="header" data-menu="abierto">
+  <div class="contenedor header__fila">
+    <a class="logo" href="/">fscuidadomayor</a>
+
+    {/* Oculto sin JS: el script lo muestra al cargar. */}
+    <button
+      class="menu-boton"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      hidden
+    >
+      <span class="menu-boton__icono" aria-hidden="true"></span>
+      Menú
+    </button>
+
+    <nav id="menu-principal" class="nav" aria-label="Principal">
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={esActual(l.href) ? 'page' : undefined}>
+                {l.texto}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            class="boton nav__destacado"
+            href="/suma-tu-geriatrico/"
+            aria-current={esActual('/suma-tu-geriatrico/') ? 'page' : undefined}
+          >
+            Sumá tu geriátrico
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Menú móvil: abre/cierra, actualiza aria-expanded y se cierra con Escape.
+  const header = document.querySelector<HTMLElement>('.header');
+  const boton = header?.querySelector<HTMLButtonElement>('.menu-boton');
+
+  if (header && boton) {
+    const cerrar = () => {
+      header.dataset.menu = 'cerrado';
+      boton.setAttribute('aria-expanded', 'false');
+    };
+    const abrir = () => {
+      header.dataset.menu = 'abierto';
+      boton.setAttribute('aria-expanded', 'true');
+    };
+
+    // Con JS activo: mostramos el botón y arrancamos con el menú cerrado.
+    boton.hidden = false;
+    cerrar();
+
+    boton.addEventListener('click', () => {
+      header.dataset.menu === 'abierto' ? cerrar() : abrir();
+    });
+
+    // Escape cierra el menú y devuelve el foco al botón.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.dataset.menu === 'abierto') {
+        cerrar();
+        boton.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .header {
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .header__fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--azul);
+    text-decoration: none;
+    padding-block: 0.4rem;
+  }
+
+  .menu-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* Ícono de "hamburguesa" hecho con CSS (sin imágenes). */
+  .menu-boton__icono,
+  .menu-boton__icono::before,
+  .menu-boton__icono::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+  .menu-boton__icono {
+    position: relative;
+  }
+  .menu-boton__icono::before,
+  .menu-boton__icono::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .menu-boton__icono::before {
+    top: -6px;
+  }
+  .menu-boton__icono::after {
+    top: 6px;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .nav a:not(.boton) {
+    display: block;
+    padding: 0.7rem 0.25rem;
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .nav a:not(.boton):hover,
+  .nav a[aria-current='page']:not(.boton) {
+    color: var(--azul);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nav__destacado {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  /* Celular con JS: el menú se oculta cuando está cerrado. */
+  .header[data-menu='cerrado'] .nav {
+    display: none;
+  }
+
+  /* Pantallas grandes: menú siempre visible en una fila, sin botón. */
+  @media (min-width: 860px) {
+    .menu-boton {
+      display: none;
+    }
+
+    .header[data-menu] .nav {
+      display: block;
+      width: auto;
+    }
+
+    .nav ul {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0;
+    }
+
+    .nav__destacado {
+      margin-top: 0;
+      width: auto;
+    }
+  }
+</style>

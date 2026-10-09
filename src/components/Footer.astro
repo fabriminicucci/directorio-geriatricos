@@ -1,0 +1,115 @@
+---
+// Footer compartido: enlaces a localidades, páginas y contacto (todo desde site.ts y el JSON).
+import { SITE } from '../config/site';
+import { localidades } from '../lib/datos';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="contenedor footer__grilla">
+    <div>
+      <p class="footer__marca">fscuidadomayor</p>
+      <p>Te contactás directo con cada residencia, sin intermediarios.</p>
+    </div>
+
+    <nav aria-label="Localidades">
+      <h2 class="footer__titulo">Localidades</h2>
+      <ul>
+        {localidades.map((l) => <li><a href={`/geriatricos/${l.slug}/`}>Geriátricos en {l.nombre}</a></li>)}
+        <li><a href="/geriatricos/">Ver todas</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Sitio">
+      <h2 class="footer__titulo">El sitio</h2>
+      <ul>
+        <li><a href="/como-funciona/">Cómo funciona</a></li>
+        <li><a href="/quienes-somos/">Quiénes somos</a></li>
+        <li><a href="/suma-tu-geriatrico/">Sumá tu geriátrico</a></li>
+        <li><a href="/politica-de-privacidad/">Política de privacidad</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="footer__titulo">Contacto</h2>
+      <ul>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={`https://wa.me/${SITE.whatsapp}`}>WhatsApp {SITE.telefonoVisible}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contenedor footer__legal">
+    {
+      SITE.modoPrueba && (
+        <p class="footer__prueba">Sitio en prueba: los geriátricos que ves son datos inventados.</p>
+      )
+    }
+    <p>© {anio} fscuidadomayor</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 3rem;
+    background: var(--texto);
+    color: #e6edf6;
+    padding-block: 2.5rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .footer a {
+    color: #e6edf6;
+  }
+
+  .footer a:hover {
+    color: var(--blanco);
+  }
+
+  .footer :focus-visible {
+    outline-color: var(--blanco);
+  }
+
+  .footer__grilla {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .footer__marca {
+    font-weight: 800;
+    font-size: 1.2rem;
+  }
+
+  .footer__titulo {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer li a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+
+  .footer__legal {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+  }
+
+  .footer__prueba {
+    font-weight: 600;
+  }
+
+  @media (min-width: 760px) {
+    .footer__grilla {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    }
+  }
+</style>
