@@ -1,6 +1,7 @@
 ---
 // Header compartido: logo + menú. En celular el menú se abre y cierra con un botón.
 // Sin JS el menú queda siempre visible (no se pierde la navegación).
+import { SITE } from '../config/site';
 
 const links = [
   { href: '/como-funciona/', texto: 'Cómo funciona' },
@@ -15,7 +16,7 @@ const esActual = (href: string) => actual === href;
 
 <header class="header" data-menu="abierto">
   <div class="contenedor header__fila">
-    <a class="logo" href="/">fscuidadomayor</a>
+    <a class="logo" href="/">{SITE.nombre}</a>
 
     {/* Oculto sin JS: el script lo muestra al cargar. */}
     <button

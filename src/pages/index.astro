@@ -4,13 +4,14 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Buscador from '../components/Buscador.astro';
 import { localidades } from '../lib/datos';
+import { SITE } from '../config/site';
 // TODO: reemplazar por la foto real (mín. 1600 px de ancho).
 // TODO: confirmar que tenemos derecho a usar la foto (licencia comercial si es de un banco de imágenes).
 import hero from '../assets/hero.jpg';
 ---
 
 <Base
-  titulo="Geriátricos en Gran Buenos Aires | fscuidadomayor"
+  titulo={`Geriátricos en Gran Buenos Aires | ${SITE.nombre}`}
   descripcion="Encontrá residencias geriátricas en Morón, El Palomar y Ramos Mejía. Mirá sus servicios y contactalas directo por WhatsApp, sin intermediarios."
 >
   <section class="hero contenedor">
