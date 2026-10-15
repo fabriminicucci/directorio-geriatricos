@@ -1,0 +1,219 @@
+---
+// Sección "Cómo funciona": los 3 pasos para encontrar y contactar una residencia.
+// Todo estático (sin JS). Los pasos viven en un array y el número sale del orden (index + 1).
+
+interface Paso {
+  titulo: string;
+  descripcion: string;
+  icono: string[]; // trazos (atributo "d") de un ícono de 24×24 dibujado con línea
+}
+
+const pasos: Paso[] = [
+  {
+    titulo: 'Buscá por tu zona',
+    descripcion: 'Escribí tu localidad en el buscador y te mostramos las residencias que hay cerca.',
+    // Lupa
+    icono: ['M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z', 'M15.5 15.5 20 20'],
+  },
+  {
+    titulo: 'Compará las opciones',
+    descripcion: 'Mirá todos los geriátricos que aparecen y comparalos por servicios, ubicación y más.',
+    // Dos fichas una al lado de la otra
+    icono: [
+      'M4 5.5A1.5 1.5 0 0 1 5.5 4h3A1.5 1.5 0 0 1 10 5.5v13A1.5 1.5 0 0 1 8.5 20h-3A1.5 1.5 0 0 1 4 18.5z',
+      'M14 5.5A1.5 1.5 0 0 1 15.5 4h3A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5z',
+      'M6.5 8h1M16.5 8h1M6.5 11h1M16.5 11h1',
+    ],
+  },
+  {
+    titulo: 'Contactá por WhatsApp',
+    descripcion: 'Entrá al que elegiste y tocá «Contactar por WhatsApp» para hablar directo con la residencia.',
+    // Globo de chat
+    icono: [
+      'M12 20a8 8 0 1 0-7.1-4.3L4 20l4.4-1A8 8 0 0 0 12 20z',
+      'M8.5 11h.01M12 11h.01M15.5 11h.01',
+    ],
+  },
+];
+
+// "01", "02", "03"
+const numero = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section id="como-funciona" class="como" aria-labelledby="como-titulo">
+  <div class="contenedor">
+    <header class="como__cabecera">
+      <h2 id="como-titulo">Cómo funciona</h2>
+      <p>Tres pasos simples para encontrar el lugar indicado.</p>
+    </header>
+
+    <ol class="pasos">
+      {
+        pasos.map((paso, index) => (
+          <li class="paso">
+            <div class="paso__arriba">
+              <span class="paso__numero" aria-hidden="true">
+                {numero(index)}
+              </span>
+              <span class="paso__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26">
+                  {paso.icono.map((d) => (
+                    <path d={d} />
+                  ))}
+                </svg>
+              </span>
+            </div>
+            <h3 class="paso__titulo">
+              <span class="solo-lector">Paso {index + 1}: </span>
+              {paso.titulo}
+            </h3>
+            <p class="paso__descripcion">{paso.descripcion}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .como {
+    padding-block: var(--e-10);
+    background: var(--blanco);
+  }
+
+  .como__cabecera {
+    max-width: 36rem;
+    margin: 0 auto var(--e-6);
+    text-align: center;
+  }
+
+  .como__cabecera h2 {
+    margin-bottom: var(--e-1);
+  }
+
+  .como__cabecera p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--tinta-suave);
+  }
+
+  /* ——— Lista de pasos: apilada en celular ——— */
+  .pasos {
+    --separacion: var(--e-6); /* espacio entre tarjetas, por donde pasa el conector */
+
+    display: grid;
+    gap: var(--separacion);
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .paso {
+    position: relative;
+    padding: var(--e-4);
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-2);
+    transition: transform 220ms var(--salida);
+  }
+
+  .paso:hover {
+    transform: translateY(-3px);
+  }
+
+  .paso__arriba {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--e-3);
+  }
+
+  .paso__numero {
+    font-family: var(--letra-titulo);
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--azul);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .paso__icono {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    color: var(--azul-hondo);
+    background: var(--celeste-50);
+    box-shadow: inset 0 0 0 1px var(--celeste-100);
+  }
+
+  .paso__icono svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .paso__titulo {
+    margin-bottom: var(--e-1);
+  }
+
+  .paso__descripcion {
+    margin: 0;
+    color: var(--tinta-suave);
+  }
+
+  /* ——— Conector entre pasos (celular: línea vertical punteada con flecha) ——— */
+  .paso:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    height: calc(var(--separacion) - 20px);
+    border-left: 2px dashed var(--celeste-200);
+    transform: translateX(-1px);
+  }
+
+  .paso:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(100% + var(--separacion) - 18px);
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--celeste-400);
+    border-bottom: 2px solid var(--celeste-400);
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  /* ——— Escritorio: 3 columnas de izquierda a derecha, conector horizontal ——— */
+  @media (min-width: 860px) {
+    .pasos {
+      --separacion: var(--e-8);
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: none;
+    }
+
+    /* La línea sale a la altura del número y cruza el espacio hasta la tarjeta siguiente. */
+    .paso:not(:last-child)::after {
+      left: calc(100% + 12px);
+      top: calc(var(--e-4) + 1.75rem);
+      width: calc(var(--separacion) - 24px);
+      height: 0;
+      border-left: 0;
+      border-top: 2px dashed var(--celeste-200);
+      transform: none;
+    }
+
+    .paso:not(:last-child)::before {
+      left: calc(100% + var(--separacion) - 22px);
+      top: calc(var(--e-4) + 1.75rem - 4px);
+      transform: rotate(-45deg);
+    }
+  }
+</style>

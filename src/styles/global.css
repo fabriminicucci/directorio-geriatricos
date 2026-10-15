@@ -83,6 +83,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Los links a anclas (ej: /#como-funciona) bajan suave, sin JS. */
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scrollbar-color: var(--celeste-200) var(--niebla);

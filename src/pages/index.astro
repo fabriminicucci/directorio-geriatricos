@@ -1,8 +1,9 @@
 ---
-// Inicio: título principal y buscador, con la foto de fondo fundida en celeste.
+// Inicio: título principal y buscador (con la foto de fondo fundida en celeste) y "Cómo funciona".
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Buscador from '../components/Buscador.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
 import { SITE } from '../config/site';
 // Foto: Vitaly Gariev en Unsplash (Licencia Unsplash, uso comercial gratuito).
 // https://unsplash.com/es/fotos/pareja-de-ancianos-sonriendo-juntos-en-el-interior-VEsvSr1WMrQ
@@ -38,6 +39,8 @@ import fondo from '../assets/fondo-inicio.jpg';
       </div>
     </div>
   </section>
+
+  <ComoFunciona />
 </Base>
 
 <style>
