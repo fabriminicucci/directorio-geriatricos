@@ -8,7 +8,7 @@ const anio = new Date().getFullYear();
 
 <footer class="footer">
   <div class="contenedor footer__grilla">
-    <div>
+    <div class="footer__intro">
       <p class="footer__marca">{SITE.nombre}</p>
       <p>Te contactás directo con cada residencia, sin intermediarios.</p>
     </div>
@@ -40,50 +40,66 @@ const anio = new Date().getFullYear();
     </div>
   </div>
 
-  <div class="contenedor footer__legal">
+  <div class="contenedor">
+    <div class="footer__legal">
     {
       SITE.modoPrueba && (
         <p class="footer__prueba">Sitio en prueba: los geriátricos que ves son datos inventados.</p>
       )
     }
     <p>© {anio} {SITE.nombre}</p>
+    </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    margin-top: 3rem;
-    background: var(--texto);
-    color: #e6edf6;
-    padding-block: 2.5rem 1.5rem;
+    background: var(--azul-noche);
+    color: #c9d8ec;
+    padding-block: var(--e-8) var(--e-4);
     font-size: 0.95rem;
   }
 
   .footer a {
-    color: #e6edf6;
+    color: #c9d8ec;
+    text-decoration: none;
+    transition: color 150ms var(--salida);
   }
 
   .footer a:hover {
     color: var(--blanco);
+    text-decoration: underline;
   }
 
   .footer :focus-visible {
-    outline-color: var(--blanco);
+    outline-color: var(--celeste-200);
   }
 
   .footer__grilla {
     display: grid;
-    gap: 2rem;
+    gap: var(--e-5);
+  }
+
+  .footer__intro p:last-child {
+    max-width: 28ch;
   }
 
   .footer__marca {
-    font-weight: 800;
-    font-size: 1.2rem;
+    font-family: var(--letra-titulo);
+    font-weight: 650;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    color: var(--blanco);
+    margin-bottom: var(--e-1);
   }
 
   .footer__titulo {
-    font-size: 1rem;
-    margin-bottom: 0.6rem;
+    font-family: var(--letra);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--blanco);
+    margin-bottom: 0.75rem;
   }
 
   .footer ul {
@@ -94,22 +110,33 @@ const anio = new Date().getFullYear();
 
   .footer li a {
     display: inline-block;
-    padding-block: 0.35rem;
+    padding-block: 0.375rem;
   }
 
   .footer__legal {
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgb(255 255 255 / 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e-1) var(--e-3);
+    margin-top: var(--e-6);
+    padding-top: var(--e-3);
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    font-size: 0.875rem;
+    color: #9fb4cf;
+  }
+
+  .footer__legal p {
+    margin: 0;
   }
 
   .footer__prueba {
+    color: #c9d8ec;
     font-weight: 600;
   }
 
   @media (min-width: 760px) {
     .footer__grilla {
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
     }
   }
 </style>

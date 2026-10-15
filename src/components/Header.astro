@@ -16,7 +16,14 @@ const esActual = (href: string) => actual === href;
 
 <header class="header" data-menu="abierto">
   <div class="contenedor header__fila">
-    <a class="logo" href="/">{SITE.nombre}</a>
+    <a class="logo" href="/">
+      {/* Isotipo: el mismo corazón del favicon, dibujado en SVG. */}
+      <svg class="logo__iso" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="currentColor"></rect>
+        <path d="M32 50s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 29c0 11.5-16 21-16 21z" fill="#fff"></path>
+      </svg>
+      <span>{SITE.nombre}</span>
+    </a>
 
     {/* Oculto sin JS: el script lo muestra al cargar. */}
     <button
@@ -41,9 +48,9 @@ const esActual = (href: string) => actual === href;
             </li>
           ))
         }
-        <li>
+        <li class="nav__cta">
           <a
-            class="boton nav__destacado"
+            class="boton boton--secundario nav__destacado"
             href="/suma-tu-geriatrico/"
             aria-current={esActual('/suma-tu-geriatrico/') ? 'page' : undefined}
           >
@@ -90,8 +97,10 @@ const esActual = (href: string) => actual === href;
 
 <style>
   .header {
+    position: relative;
+    z-index: 10;
     background: var(--blanco);
-    border-bottom: 1px solid var(--borde);
+    box-shadow: 0 1px 0 var(--linea-suave);
   }
 
   .header__fila {
@@ -99,30 +108,45 @@ const esActual = (href: string) => actual === href;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: var(--e-1);
+    min-height: 72px;
     padding-block: 0.75rem;
   }
 
   .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--letra-titulo);
     font-size: 1.3rem;
-    font-weight: 800;
-    color: var(--azul);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: var(--tinta);
     text-decoration: none;
-    padding-block: 0.4rem;
+  }
+
+  .logo:hover {
+    color: var(--tinta);
+  }
+
+  .logo__iso {
+    color: var(--azul);
+    flex: none;
   }
 
   .menu-boton {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.625rem;
     min-height: 44px;
-    padding: 0.4rem 0.9rem;
+    padding: 0.5rem 1rem;
     font: inherit;
     font-weight: 600;
-    color: var(--texto);
+    color: var(--tinta);
     background: var(--blanco);
-    border: 1px solid var(--borde);
-    border-radius: 10px;
+    border: 0;
+    border-radius: var(--radio-chico);
+    box-shadow: inset 0 0 0 1px var(--linea);
     cursor: pointer;
   }
 
@@ -159,30 +183,30 @@ const esActual = (href: string) => actual === href;
   .nav ul {
     list-style: none;
     margin: 0;
-    padding: 0.5rem 0;
+    padding: var(--e-1) 0 var(--e-2);
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.125rem;
   }
 
   .nav a:not(.boton) {
     display: block;
-    padding: 0.7rem 0.25rem;
-    color: var(--texto);
+    padding: 0.75rem 0.25rem;
+    color: var(--tinta-suave);
     text-decoration: none;
     font-weight: 500;
+    transition: color 150ms var(--salida);
   }
 
   .nav a:not(.boton):hover,
   .nav a[aria-current='page']:not(.boton) {
     color: var(--azul);
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
 
   .nav__destacado {
-    margin-top: 0.5rem;
+    margin-top: var(--e-1);
     width: 100%;
+    min-height: 48px;
   }
 
   /* Celular con JS: el menú se oculta cuando está cerrado. */
@@ -204,13 +228,25 @@ const esActual = (href: string) => actual === href;
     .nav ul {
       flex-direction: row;
       align-items: center;
-      gap: 1.5rem;
+      gap: var(--e-4);
       padding: 0;
+    }
+
+    .nav a:not(.boton) {
+      padding-inline: 0;
+      font-size: 0.975rem;
+    }
+
+    .nav__cta {
+      margin-left: var(--e-1);
     }
 
     .nav__destacado {
       margin-top: 0;
       width: auto;
+      min-height: 44px;
+      padding: 0.5rem 1.125rem;
+      font-size: 0.95rem;
     }
   }
 </style>

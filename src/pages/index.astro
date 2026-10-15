@@ -1,122 +1,130 @@
 ---
-// Inicio: título, buscador, atajos a cada localidad e imagen principal.
+// Inicio: título principal y buscador, con la foto de fondo fundida en celeste.
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Buscador from '../components/Buscador.astro';
-import { localidades } from '../lib/datos';
 import { SITE } from '../config/site';
-// TODO: reemplazar por la foto real (mín. 1600 px de ancho).
-// TODO: confirmar que tenemos derecho a usar la foto (licencia comercial si es de un banco de imágenes).
-import hero from '../assets/hero.jpg';
+// Foto: Vitaly Gariev en Unsplash (Licencia Unsplash, uso comercial gratuito).
+// https://unsplash.com/es/fotos/pareja-de-ancianos-sonriendo-juntos-en-el-interior-VEsvSr1WMrQ
+import fondo from '../assets/fondo-inicio.jpg';
 ---
 
 <Base
   titulo={`Geriátricos en Gran Buenos Aires | ${SITE.nombre}`}
   descripcion="Encontrá residencias geriátricas en Morón, El Palomar y Ramos Mejía. Mirá sus servicios y contactalas directo por WhatsApp, sin intermediarios."
 >
-  <section class="hero contenedor">
-    <div class="hero__texto">
-      <h1>Encontrá el hogar ideal para tus seres queridos</h1>
-      <p class="hero__subtitulo">Buscá residencias geriátricas con las que trabajamos en tu zona</p>
-
-      <Buscador />
-
-      <nav class="atajos" aria-label="Localidades">
-        <h2 class="atajos__titulo">Localidades</h2>
-        <ul>
-          {localidades.map((l) => <li><a href={`/geriatricos/${l.slug}/`}>{l.nombre}</a></li>)}
-        </ul>
-      </nav>
-
-      <p class="hero__confianza">Te contactás directo con cada residencia, sin intermediarios.</p>
-    </div>
-
-    <div class="hero__imagen">
-      {/*
-        <Picture> genera AVIF y WebP en varios anchos (srcset) y el navegador elige el mejor.
-        Es lo primero que se ve: carga inmediata (eager) y prioridad alta.
-        width/height reservan el espacio y evitan saltos de diseño.
-      */}
+  <section class="portada">
+    {/*
+      <Picture> genera AVIF y WebP en varios anchos y el navegador elige el mejor.
+      Es lo primero que se ve: carga inmediata y prioridad alta.
+    */}
+    <div class="portada__foto">
       <Picture
-        src={hero}
+        src={fondo}
         formats={['avif', 'webp']}
-        widths={[400, 640, 800, 1200, 1600]}
-        sizes="(min-width: 960px) 520px, 100vw"
-        width={1600}
-        height={1200}
-        alt="Adulta mayor y cuidadora sonriendo con el pulgar hacia arriba"
+        widths={[480, 800, 1200, 1600, 2000]}
+        sizes="(min-width: 960px) 60vw, 100vw"
+        alt="Pareja de adultos mayores sonriendo, con las cabezas apoyadas una contra la otra"
         loading="eager"
         fetchpriority="high"
         decoding="async"
       />
     </div>
+
+    <div class="contenedor portada__contenido">
+      <h1>El lugar que se merecen quienes nos cuidaron</h1>
+      <div class="portada__buscador">
+        <Buscador />
+      </div>
+    </div>
   </section>
 </Base>
 
 <style>
-  .hero {
+  .portada {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    gap: 2rem;
-    padding-block: 2.5rem;
-    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 60% at 0% 100%, var(--celeste-100) 0%, rgb(224 238 251 / 0) 70%),
+      linear-gradient(180deg, var(--blanco) 0%, var(--celeste-50) 100%);
   }
 
-  .hero__subtitulo {
-    font-size: 1.2rem;
-    color: var(--texto-suave);
-    margin-bottom: 1.5rem;
+  /* ——— Celular: foto arriba, que se funde hacia abajo en el fondo ——— */
+  .portada__foto {
+    position: relative;
+    z-index: -1;
+    height: 46svh;
+    min-height: 280px;
+    max-height: 420px;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   }
 
-  .atajos {
-    margin-top: 1.25rem;
+  .portada__foto :global(picture) {
+    display: block;
+    height: 100%;
   }
 
-  .atajos__titulo {
-    font-size: 1rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .atajos ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .atajos a {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    background: var(--blanco);
-    border: 1px solid var(--borde);
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  .atajos a:hover {
-    border-color: var(--azul);
-  }
-
-  .hero__confianza {
-    margin-top: 1.25rem;
-    font-weight: 600;
-  }
-
-  .hero__imagen :global(img) {
+  .portada__foto :global(img) {
     width: 100%;
-    height: auto;
-    border-radius: var(--radio);
-    border: 1px solid var(--borde);
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 30%;
+    /* Un poco más fría y luminosa para que conviva con la paleta celeste. */
+    filter: saturate(0.9) brightness(1.03);
   }
 
-  /* Escritorio: texto y buscador a la izquierda, imagen a la derecha. */
+  .portada__contenido {
+    margin-top: calc(-1 * var(--e-6));
+    padding-bottom: var(--e-8);
+  }
+
+  .portada h1 {
+    max-width: 14ch;
+    margin-bottom: var(--e-4);
+    font-size: clamp(2.3rem, 9vw, 4.5rem);
+  }
+
+  .portada__buscador {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  /* ——— Escritorio: texto a la izquierda, foto a la derecha fundida hacia el texto ——— */
   @media (min-width: 960px) {
-    .hero {
-      grid-template-columns: 1fr 520px;
-      gap: 3rem;
-      padding-block: 4rem;
+    .portada {
+      min-height: min(calc(100svh - 72px), 820px);
+      align-items: center;
+    }
+
+    .portada__foto {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 58%;
+      height: 100%;
+      max-height: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+    }
+
+    .portada__foto :global(img) {
+      object-position: 88% 35%;
+    }
+
+    .portada__contenido {
+      margin-top: 0;
+      padding-block: var(--e-10);
+    }
+
+    .portada h1 {
+      max-width: 12ch;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    .portada__buscador {
+      max-width: 560px;
     }
   }
 </style>
