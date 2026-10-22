@@ -7,6 +7,7 @@ import '@fontsource-variable/figtree/wght.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SumaGeriatrico from '../components/SumaGeriatrico.astro';
 import { SITE } from '../config/site';
 
 interface Props {
@@ -45,5 +46,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       <slot />
     </main>
     <Footer />
+    {/* Modal "Sumá tu geriátrico": lo abre cualquier link o botón con ese texto. */}
+    <SumaGeriatrico />
   </body>
 </html>
