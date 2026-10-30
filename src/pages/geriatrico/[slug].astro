@@ -1,0 +1,353 @@
+---
+// Detalle de un geriátrico. Una página estática por cada geriátrico del JSON.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getGeriatricos, getImagen, getLocalidad, type Geriatrico } from '../../lib/datos';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() {
+  return getGeriatricos().map((geriatrico) => ({
+    params: { slug: geriatrico.slug },
+    props: { geriatrico },
+  }));
+}
+
+interface Props {
+  geriatrico: Geriatrico;
+}
+
+const { geriatrico: g } = Astro.props;
+const localidad = getLocalidad(g.localidad);
+const nombreLocalidad = localidad?.nombre ?? '';
+const [principal, ...miniaturas] = g.galeria;
+
+// WhatsApp con el mensaje ya escrito.
+const mensajeWhatsapp = `Hola, vi su geriátrico en ${SITE.nombre} y quería consultar`;
+const linkWhatsapp = `https://wa.me/${g.whatsapp}?text=${encodeURIComponent(mensajeWhatsapp)}`;
+
+// Título de máx. 60 caracteres: si no entra con la localidad, va solo el nombre.
+const tituloLargo = `${g.nombre} en ${nombreLocalidad} | ${SITE.nombre}`;
+const titulo = tituloLargo.length <= 60 ? tituloLargo : `${g.nombre} | ${SITE.nombre}`;
+---
+
+<Base titulo={titulo} descripcion={g.descripcionCorta}>
+  <article class="detalle">
+    <header class="contenedor detalle__cabecera">
+      <a class="volver" href={`/geriatricos/${g.localidad}/`}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M19 12H6M11 6l-6 6 6 6"></path>
+        </svg>
+        Volver a geriátricos en {nombreLocalidad}
+      </a>
+      <h1>{g.nombre}</h1>
+      <p class="detalle__lugar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path>
+          <circle cx="12" cy="10" r="2.4"></circle>
+        </svg>
+        <span><strong>{nombreLocalidad}</strong> · {g.direccion}</span>
+      </p>
+    </header>
+
+    {/* ——— Galería: 1 foto grande + 5 miniaturas ——— */}
+    <section class="contenedor galeria" aria-label={`Fotos de ${g.nombre}`}>
+      {
+        principal && (
+          <Image
+            class="galeria__principal"
+            src={getImagen(principal.src)}
+            alt={principal.alt}
+            width={1200}
+            height={720}
+            widths={[640, 960, 1200, 1600]}
+            sizes="(min-width: 1180px) 1116px, calc(100vw - 2.5rem)"
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        )
+      }
+      <ul class="galeria__miniaturas">
+        {
+          miniaturas.map((foto) => (
+            <li>
+              <Image
+                class="galeria__miniatura"
+                src={getImagen(foto.src)}
+                alt={foto.alt}
+                width={240}
+                height={160}
+                widths={[240, 360]}
+                sizes="(min-width: 1180px) 210px, 20vw"
+                format="webp"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {/* ——— Información + contacto ——— */}
+    <div class="contenedor detalle__cuerpo">
+      <div class="detalle__info">
+        <section aria-labelledby="sobre-titulo">
+          <h2 id="sobre-titulo">Sobre el lugar</h2>
+          {g.descripcionLarga.map((parrafo) => <p>{parrafo}</p>)}
+        </section>
+
+        <section aria-labelledby="servicios-titulo">
+          <h2 id="servicios-titulo">Servicios</h2>
+          <ul class="servicios">
+            {
+              g.servicios.map((s) => (
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                  {s}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+
+      <aside class="contacto-directo" aria-labelledby="contacto-titulo">
+        <h2 id="contacto-titulo">Contactá directo</h2>
+        <p>Escribiles por WhatsApp para consultar por vacantes, precios o coordinar una visita.</p>
+        <a class="boton boton--whatsapp contacto-directo__boton" href={linkWhatsapp} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 16.3c-1.4 0-2.8-.4-4-1.1l-.3-.2-2.7.7.7-2.6-.2-.3A7.3 7.3 0 1 1 12 19.3zm4-5.4c-.2-.1-1.3-.7-1.5-.7s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.4 2.4 0 0 0-.8 1.8 4.3 4.3 0 0 0 .9 2.2 9.6 9.6 0 0 0 3.7 3.3c1.4.6 1.9.6 2.6.5.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.5-.2z"
+            ></path>
+          </svg>
+          Contactar por WhatsApp
+          <span class="solo-lector">(se abre en una pestaña nueva)</span>
+        </a>
+        <p class="contacto-directo__nota">Sin intermediarios: hablás directo con la residencia.</p>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .detalle {
+    padding-bottom: var(--e-10);
+    background:
+      radial-gradient(50% 420px at 100% 0%, var(--celeste-100) 0%, rgb(224 238 251 / 0) 70%),
+      linear-gradient(180deg, var(--blanco) 0, var(--niebla) 520px);
+  }
+
+  /* ——— Cabecera ——— */
+  .detalle__cabecera {
+    padding-block: var(--e-4) var(--e-4);
+  }
+
+  .volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    margin-bottom: var(--e-2);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .volver svg,
+  .detalle__lugar svg,
+  .servicios svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .volver svg {
+    transition: transform 160ms var(--salida);
+  }
+
+  .volver:hover svg {
+    transform: translateX(-3px);
+  }
+
+  .detalle__cabecera h1 {
+    margin-bottom: var(--e-2);
+    font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+  }
+
+  .detalle__lugar {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--tinta-suave);
+  }
+
+  .detalle__lugar svg {
+    margin-top: 0.15rem;
+    color: var(--azul);
+    stroke-width: 1.9;
+  }
+
+  .detalle__lugar strong {
+    font-weight: 600;
+    color: var(--tinta);
+  }
+
+  /* ——— Galería ——— */
+  .galeria {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .galeria :global(.galeria__principal) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    border-radius: var(--radio-panel);
+    background: var(--celeste-50);
+    box-shadow: var(--sombra-2);
+  }
+
+  .galeria__miniaturas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .galeria :global(.galeria__miniatura) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radio-control);
+    background: var(--celeste-50);
+    box-shadow: var(--sombra-1);
+  }
+
+  /* ——— Cuerpo: info a la izquierda, contacto a la derecha ——— */
+  .detalle__cuerpo {
+    display: grid;
+    gap: var(--e-4);
+    margin-top: var(--e-6);
+  }
+
+  .detalle__info {
+    display: grid;
+    gap: var(--e-6);
+  }
+
+  .detalle__info h2 {
+    margin-bottom: var(--e-2);
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+  }
+
+  .detalle__info p {
+    max-width: 66ch;
+    color: var(--tinta-suave);
+  }
+
+  .servicios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .servicios li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--azul-hondo);
+    background: var(--celeste-50);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--celeste-100);
+  }
+
+  .servicios svg {
+    color: var(--azul);
+  }
+
+  /* ——— Tarjeta de contacto ——— */
+  .contacto-directo {
+    /* En celular va primero, apenas debajo de la galería, para que se vea sin bajar. */
+    order: -1;
+    padding: var(--e-4) var(--e-3);
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-2);
+  }
+
+  .contacto-directo h2 {
+    margin-bottom: var(--e-1);
+    font-size: 1.5rem;
+  }
+
+  .contacto-directo p {
+    color: var(--tinta-suave);
+  }
+
+  .contacto-directo__boton {
+    width: 100%;
+    min-height: 56px;
+    font-size: 1.05rem;
+  }
+
+  .contacto-directo__boton svg {
+    flex: none;
+  }
+
+  .contacto-directo__nota {
+    margin: var(--e-2) 0 0;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (max-width: 559px) {
+    .galeria__miniaturas {
+      gap: 0.5rem;
+    }
+
+    .galeria :global(.galeria__miniatura) {
+      border-radius: var(--radio-chico);
+    }
+  }
+
+  @media (min-width: 900px) {
+    /* Más apaisada en escritorio para que la info quede cerca. */
+    .galeria :global(.galeria__principal) {
+      aspect-ratio: 2 / 1;
+    }
+
+    .detalle__cuerpo {
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: var(--e-8);
+      align-items: start;
+    }
+
+    .contacto-directo {
+      order: 0;
+      position: sticky;
+      top: var(--e-4);
+      padding: var(--e-5) var(--e-4);
+    }
+  }
+</style>

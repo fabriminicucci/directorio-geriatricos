@@ -1,119 +1,330 @@
 {
-  "_aviso": "DATOS DE PRUEBA INVENTADOS. Nombres, direcciones y teléfonos son ficticios (los números 11 0000-00XX no existen). Las coordenadas son aproximadas al centro de cada localidad. TODO: reemplazar por datos reales con autorización de cada residencia.",
+  "_aviso": "DATOS DE PRUEBA INVENTADOS. Nombres, direcciones, teléfonos y textos son ficticios (los números 11 0000-00XX no existen). Las fotos son ilustraciones de ejemplo de src/assets/geriatricos/. \"localidad\" es el slug de localidades.json. TODO: reemplazar por datos y fotos reales con autorización de cada residencia.",
   "geriatricos": [
     {
       "id": 1,
-      "nombre": "Residencia Los Aromos (prueba)",
       "slug": "residencia-los-aromos",
-      "localidad": "Morón",
-      "localidad_slug": "moron",
+      "nombre": "Residencia Los Aromos (prueba)",
+      "localidad": "moron",
       "direccion": "Calle Ficticia 100, Morón",
-      "telefonoVisible": "11 0000-0001",
+      "descripcionCorta": "Habitaciones luminosas, jardín amplio y enfermería las 24 horas, a pocas cuadras del centro de Morón.",
+      "descripcionLarga": [
+        "Residencia Los Aromos es una casa de una sola planta pensada para que cada residente se mueva con comodidad y seguridad. Las habitaciones son luminosas, con baño adaptado y timbre de llamada.",
+        "El equipo de enfermería está presente día y noche, y las comidas se preparan en la casa con menús adaptados a cada dieta. Por las tardes hay actividades en el jardín y visitas con horario amplio."
+      ],
+      "servicios": [
+        "Enfermería 24 horas",
+        "Comidas incluidas",
+        "Habitaciones individuales",
+        "Jardín",
+        "Baños adaptados",
+        "Visitas con horario amplio"
+      ],
       "whatsapp": "5491100000001",
-      "descripcion": "Residencia de prueba con habitaciones luminosas y jardín. Texto inventado para probar el diseño.",
-      "servicios": ["Enfermería 24 horas", "Comidas incluidas", "Habitaciones individuales"],
+      "telefonoVisible": "11 0000-0001",
       "domicilio": false,
-      "fotos": [
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de la fachada de Residencia Los Aromos" },
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del jardín de Residencia Los Aromos" }
+      "fotoPrincipal": {
+        "src": "geriatricos/ejemplo-fachada.jpg",
+        "alt": "Imagen de ejemplo de la fachada de Residencia Los Aromos"
+      },
+      "galeria": [
+        {
+          "src": "geriatricos/ejemplo-fachada.jpg",
+          "alt": "Imagen de ejemplo de la fachada de Residencia Los Aromos"
+        },
+        {
+          "src": "geriatricos/ejemplo-jardin.jpg",
+          "alt": "Imagen de ejemplo del jardín de Residencia Los Aromos"
+        },
+        {
+          "src": "geriatricos/ejemplo-habitacion.jpg",
+          "alt": "Imagen de ejemplo de una habitación de Residencia Los Aromos"
+        },
+        {
+          "src": "geriatricos/ejemplo-comedor.jpg",
+          "alt": "Imagen de ejemplo del comedor de Residencia Los Aromos"
+        },
+        {
+          "src": "geriatricos/ejemplo-sala.jpg",
+          "alt": "Imagen de ejemplo de la sala de estar de Residencia Los Aromos"
+        },
+        {
+          "src": "geriatricos/ejemplo-patio.jpg",
+          "alt": "Imagen de ejemplo del patio de Residencia Los Aromos"
+        }
       ],
       "lat": -34.6534,
       "lng": -58.6198
     },
     {
       "id": 2,
-      "nombre": "Hogar Las Glicinas (prueba)",
       "slug": "hogar-las-glicinas",
-      "localidad": "Morón",
-      "localidad_slug": "moron",
+      "nombre": "Hogar Las Glicinas (prueba)",
+      "localidad": "moron",
       "direccion": "Avenida Inventada 2200, Morón",
-      "telefonoVisible": "11 0000-0002",
+      "descripcionCorta": "Atención personalizada en un hogar cálido, con servicio a domicilio para quienes prefieren quedarse en casa.",
+      "descripcionLarga": [
+        "Hogar Las Glicinas combina la residencia permanente con un servicio de cuidadores a domicilio en Morón y alrededores, para acompañar a cada familia según lo que necesite.",
+        "Cuentan con enfermería las 24 horas, médico clínico de visita semanal y un comedor amplio donde se comparten las comidas del día."
+      ],
+      "servicios": [
+        "Servicio a domicilio",
+        "Enfermería 24 horas",
+        "Comidas incluidas",
+        "Médico clínico",
+        "Cuidadores"
+      ],
       "whatsapp": "5491100000002",
-      "descripcion": "Hogar de prueba con atención personalizada y servicio a domicilio. Texto inventado para probar el diseño.",
-      "servicios": ["Servicio a domicilio", "Enfermería 24 horas", "Comidas incluidas"],
+      "telefonoVisible": "11 0000-0002",
       "domicilio": true,
-      "fotos": [
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del frente de Hogar Las Glicinas" },
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del comedor de Hogar Las Glicinas" }
+      "fotoPrincipal": {
+        "src": "geriatricos/ejemplo-jardin.jpg",
+        "alt": "Imagen de ejemplo del jardín de Hogar Las Glicinas"
+      },
+      "galeria": [
+        {
+          "src": "geriatricos/ejemplo-jardin.jpg",
+          "alt": "Imagen de ejemplo del jardín de Hogar Las Glicinas"
+        },
+        {
+          "src": "geriatricos/ejemplo-habitacion.jpg",
+          "alt": "Imagen de ejemplo de una habitación de Hogar Las Glicinas"
+        },
+        {
+          "src": "geriatricos/ejemplo-comedor.jpg",
+          "alt": "Imagen de ejemplo del comedor de Hogar Las Glicinas"
+        },
+        {
+          "src": "geriatricos/ejemplo-sala.jpg",
+          "alt": "Imagen de ejemplo de la sala de estar de Hogar Las Glicinas"
+        },
+        {
+          "src": "geriatricos/ejemplo-patio.jpg",
+          "alt": "Imagen de ejemplo del patio de Hogar Las Glicinas"
+        },
+        {
+          "src": "geriatricos/ejemplo-fachada.jpg",
+          "alt": "Imagen de ejemplo de la fachada de Hogar Las Glicinas"
+        }
       ],
       "lat": -34.6501,
-      "lng": -58.6150
+      "lng": -58.615
     },
     {
       "id": 3,
-      "nombre": "Residencia El Ceibo (prueba)",
       "slug": "residencia-el-ceibo",
-      "localidad": "El Palomar",
-      "localidad_slug": "el-palomar",
+      "nombre": "Residencia El Ceibo (prueba)",
+      "localidad": "el-palomar",
       "direccion": "Pasaje Ejemplo 450, El Palomar",
-      "telefonoVisible": "11 0000-0003",
-      "whatsapp": "5491100000003",
-      "descripcion": "Residencia de prueba en una zona tranquila, con patio y actividades recreativas. Texto inventado para probar el diseño.",
-      "servicios": ["Comidas incluidas", "Habitaciones individuales", "Actividades recreativas"],
-      "domicilio": false,
-      "fotos": [
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del patio de Residencia El Ceibo" },
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de una habitación de Residencia El Ceibo" }
+      "descripcionCorta": "Una residencia tranquila con patio, talleres recreativos y habitaciones individuales en El Palomar.",
+      "descripcionLarga": [
+        "Residencia El Ceibo está en una calle tranquila de El Palomar, rodeada de árboles. La casa tiene un patio grande donde se hacen talleres de jardinería, música y gimnasia suave.",
+        "Las habitaciones son individuales y cada residente puede traer objetos propios para sentirse como en casa. Las comidas están incluidas y se adaptan a cada indicación médica."
       ],
-      "lat": -34.6110,
+      "servicios": [
+        "Comidas incluidas",
+        "Habitaciones individuales",
+        "Actividades recreativas",
+        "Patio",
+        "Gimnasia suave"
+      ],
+      "whatsapp": "5491100000003",
+      "telefonoVisible": "11 0000-0003",
+      "domicilio": false,
+      "fotoPrincipal": {
+        "src": "geriatricos/ejemplo-habitacion.jpg",
+        "alt": "Imagen de ejemplo de una habitación de Residencia El Ceibo"
+      },
+      "galeria": [
+        {
+          "src": "geriatricos/ejemplo-habitacion.jpg",
+          "alt": "Imagen de ejemplo de una habitación de Residencia El Ceibo"
+        },
+        {
+          "src": "geriatricos/ejemplo-comedor.jpg",
+          "alt": "Imagen de ejemplo del comedor de Residencia El Ceibo"
+        },
+        {
+          "src": "geriatricos/ejemplo-sala.jpg",
+          "alt": "Imagen de ejemplo de la sala de estar de Residencia El Ceibo"
+        },
+        {
+          "src": "geriatricos/ejemplo-patio.jpg",
+          "alt": "Imagen de ejemplo del patio de Residencia El Ceibo"
+        },
+        {
+          "src": "geriatricos/ejemplo-fachada.jpg",
+          "alt": "Imagen de ejemplo de la fachada de Residencia El Ceibo"
+        },
+        {
+          "src": "geriatricos/ejemplo-jardin.jpg",
+          "alt": "Imagen de ejemplo del jardín de Residencia El Ceibo"
+        }
+      ],
+      "lat": -34.611,
       "lng": -58.5985
     },
     {
       "id": 4,
-      "nombre": "Casa de Descanso Los Tilos (prueba)",
       "slug": "casa-de-descanso-los-tilos",
-      "localidad": "El Palomar",
-      "localidad_slug": "el-palomar",
+      "nombre": "Casa de Descanso Los Tilos (prueba)",
+      "localidad": "el-palomar",
       "direccion": "Calle Demo 789, El Palomar",
-      "telefonoVisible": "11 0000-0004",
+      "descripcionCorta": "Casa de descanso con enfermería permanente y cuidados a domicilio en todo El Palomar.",
+      "descripcionLarga": [
+        "Casa de Descanso Los Tilos ofrece estadías permanentes y transitorias, ideales para recuperaciones después de una internación.",
+        "Además de la residencia, su equipo de enfermeras y cuidadores atiende a domicilio en El Palomar y zonas cercanas, con turnos diurnos y nocturnos."
+      ],
+      "servicios": [
+        "Servicio a domicilio",
+        "Enfermería 24 horas",
+        "Estadías transitorias",
+        "Kinesiología",
+        "Cuidadores"
+      ],
       "whatsapp": "5491100000004",
-      "descripcion": "Casa de descanso de prueba con enfermería y atención a domicilio. Texto inventado para probar el diseño.",
-      "servicios": ["Servicio a domicilio", "Enfermería 24 horas"],
+      "telefonoVisible": "11 0000-0004",
       "domicilio": true,
-      "fotos": [
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de la entrada de Casa de Descanso Los Tilos" },
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de la sala de estar de Casa de Descanso Los Tilos" }
+      "fotoPrincipal": {
+        "src": "geriatricos/ejemplo-comedor.jpg",
+        "alt": "Imagen de ejemplo del comedor de Casa de Descanso Los Tilos"
+      },
+      "galeria": [
+        {
+          "src": "geriatricos/ejemplo-comedor.jpg",
+          "alt": "Imagen de ejemplo del comedor de Casa de Descanso Los Tilos"
+        },
+        {
+          "src": "geriatricos/ejemplo-sala.jpg",
+          "alt": "Imagen de ejemplo de la sala de estar de Casa de Descanso Los Tilos"
+        },
+        {
+          "src": "geriatricos/ejemplo-patio.jpg",
+          "alt": "Imagen de ejemplo del patio de Casa de Descanso Los Tilos"
+        },
+        {
+          "src": "geriatricos/ejemplo-fachada.jpg",
+          "alt": "Imagen de ejemplo de la fachada de Casa de Descanso Los Tilos"
+        },
+        {
+          "src": "geriatricos/ejemplo-jardin.jpg",
+          "alt": "Imagen de ejemplo del jardín de Casa de Descanso Los Tilos"
+        },
+        {
+          "src": "geriatricos/ejemplo-habitacion.jpg",
+          "alt": "Imagen de ejemplo de una habitación de Casa de Descanso Los Tilos"
+        }
       ],
       "lat": -34.6075,
-      "lng": -58.6020
+      "lng": -58.602
     },
     {
       "id": 5,
-      "nombre": "Residencia Jacarandá (prueba)",
       "slug": "residencia-jacaranda",
-      "localidad": "Ramos Mejía",
-      "localidad_slug": "ramos-mejia",
+      "nombre": "Residencia Jacarandá (prueba)",
+      "localidad": "ramos-mejia",
       "direccion": "Calle Imaginaria 1500, Ramos Mejía",
-      "telefonoVisible": "11 0000-0005",
+      "descripcionCorta": "Cerca del centro de Ramos Mejía, con habitaciones individuales y compartidas y enfermería día y noche.",
+      "descripcionLarga": [
+        "Residencia Jacarandá está a pocas cuadras de la estación de Ramos Mejía, lo que facilita las visitas de la familia. Tiene habitaciones individuales y compartidas, todas con calefacción y baño adaptado.",
+        "El equipo de enfermería trabaja las 24 horas y hay kinesiología dos veces por semana. Las comidas se cocinan en el lugar."
+      ],
+      "servicios": [
+        "Habitaciones individuales",
+        "Habitaciones compartidas",
+        "Comidas incluidas",
+        "Enfermería 24 horas",
+        "Kinesiología"
+      ],
       "whatsapp": "5491100000005",
-      "descripcion": "Residencia de prueba cerca del centro, con habitaciones individuales y compartidas. Texto inventado para probar el diseño.",
-      "servicios": ["Habitaciones individuales", "Comidas incluidas", "Enfermería 24 horas"],
+      "telefonoVisible": "11 0000-0005",
       "domicilio": false,
-      "fotos": [
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria de la fachada de Residencia Jacarandá" },
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del living de Residencia Jacarandá" }
+      "fotoPrincipal": {
+        "src": "geriatricos/ejemplo-sala.jpg",
+        "alt": "Imagen de ejemplo de la sala de estar de Residencia Jacarandá"
+      },
+      "galeria": [
+        {
+          "src": "geriatricos/ejemplo-sala.jpg",
+          "alt": "Imagen de ejemplo de la sala de estar de Residencia Jacarandá"
+        },
+        {
+          "src": "geriatricos/ejemplo-patio.jpg",
+          "alt": "Imagen de ejemplo del patio de Residencia Jacarandá"
+        },
+        {
+          "src": "geriatricos/ejemplo-fachada.jpg",
+          "alt": "Imagen de ejemplo de la fachada de Residencia Jacarandá"
+        },
+        {
+          "src": "geriatricos/ejemplo-jardin.jpg",
+          "alt": "Imagen de ejemplo del jardín de Residencia Jacarandá"
+        },
+        {
+          "src": "geriatricos/ejemplo-habitacion.jpg",
+          "alt": "Imagen de ejemplo de una habitación de Residencia Jacarandá"
+        },
+        {
+          "src": "geriatricos/ejemplo-comedor.jpg",
+          "alt": "Imagen de ejemplo del comedor de Residencia Jacarandá"
+        }
       ],
       "lat": -34.6415,
-      "lng": -58.5650
+      "lng": -58.565
     },
     {
       "id": 6,
-      "nombre": "Hogar Santa Rita (prueba)",
       "slug": "hogar-santa-rita",
-      "localidad": "Ramos Mejía",
-      "localidad_slug": "ramos-mejia",
+      "nombre": "Hogar Santa Rita (prueba)",
+      "localidad": "ramos-mejia",
       "direccion": "Avenida Prueba 3300, Ramos Mejía",
-      "telefonoVisible": "11 0000-0006",
-      "whatsapp": "5491100000006",
-      "descripcion": "Hogar de prueba con servicio a domicilio y comidas caseras. Texto inventado para probar el diseño.",
-      "servicios": ["Servicio a domicilio", "Comidas incluidas"],
-      "domicilio": true,
-      "fotos": [
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del frente de Hogar Santa Rita" },
-        { "src": "geriatricos/placeholder.jpg", "alt": "Foto provisoria del jardín de Hogar Santa Rita" }
+      "descripcionCorta": "Comidas caseras, un jardín soleado y servicio a domicilio en Ramos Mejía y alrededores.",
+      "descripcionLarga": [
+        "Hogar Santa Rita es una casa familiar donde las comidas son caseras y se comparten en una mesa grande. El jardín recibe sol toda la mañana y es el lugar preferido para tomar mate.",
+        "También ofrecen cuidadores a domicilio por hora o por turno, para familias que necesitan una mano sin dejar su casa."
       ],
-      "lat": -34.6450,
-      "lng": -58.5600
+      "servicios": [
+        "Servicio a domicilio",
+        "Comidas incluidas",
+        "Jardín",
+        "Cuidadores",
+        "Terapia ocupacional"
+      ],
+      "whatsapp": "5491100000006",
+      "telefonoVisible": "11 0000-0006",
+      "domicilio": true,
+      "fotoPrincipal": {
+        "src": "geriatricos/ejemplo-patio.jpg",
+        "alt": "Imagen de ejemplo del patio de Hogar Santa Rita"
+      },
+      "galeria": [
+        {
+          "src": "geriatricos/ejemplo-patio.jpg",
+          "alt": "Imagen de ejemplo del patio de Hogar Santa Rita"
+        },
+        {
+          "src": "geriatricos/ejemplo-fachada.jpg",
+          "alt": "Imagen de ejemplo de la fachada de Hogar Santa Rita"
+        },
+        {
+          "src": "geriatricos/ejemplo-jardin.jpg",
+          "alt": "Imagen de ejemplo del jardín de Hogar Santa Rita"
+        },
+        {
+          "src": "geriatricos/ejemplo-habitacion.jpg",
+          "alt": "Imagen de ejemplo de una habitación de Hogar Santa Rita"
+        },
+        {
+          "src": "geriatricos/ejemplo-comedor.jpg",
+          "alt": "Imagen de ejemplo del comedor de Hogar Santa Rita"
+        },
+        {
+          "src": "geriatricos/ejemplo-sala.jpg",
+          "alt": "Imagen de ejemplo de la sala de estar de Hogar Santa Rita"
+        }
+      ],
+      "lat": -34.645,
+      "lng": -58.56
     }
   ]
 }

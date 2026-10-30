@@ -1,0 +1,148 @@
+---
+// Todas las localidades. La usa el link "Ver todas" del footer y el buscador cuando no hay JS.
+import Base from '../../layouts/Base.astro';
+import Buscador from '../../components/Buscador.astro';
+import { getGeriatricosPorLocalidad, getLocalidades } from '../../lib/datos';
+import { SITE } from '../../config/site';
+
+const localidades = getLocalidades().map((l) => ({
+  ...l,
+  cantidad: getGeriatricosPorLocalidad(l.slug).length,
+}));
+const textoCantidad = (n: number) => (n === 1 ? '1 geriátrico' : `${n} geriátricos`);
+---
+
+<Base
+  titulo={`Geriátricos por localidad | ${SITE.nombre}`}
+  descripcion="Elegí tu localidad y mirá las residencias geriátricas con las que trabajamos en el oeste del Gran Buenos Aires. Contacto directo por WhatsApp."
+>
+  <section class="cabecera" aria-labelledby="todas-titulo">
+    <div class="contenedor">
+      <h1 id="todas-titulo">Geriátricos por localidad</h1>
+      <div class="cabecera__buscador">
+        <Buscador id="buscador-todas" />
+      </div>
+    </div>
+  </section>
+
+  <section class="listado" aria-label="Localidades">
+    <div class="contenedor">
+      <ul class="grilla">
+        {
+          localidades.map((l) => (
+            <li>
+              <a class="localidad" href={`/geriatricos/${l.slug}/`}>
+                <span class="localidad__partido">Partido de {l.partido}</span>
+                <span class="localidad__nombre">{l.nombre}</span>
+                <span class="localidad__pie">
+                  <span>{textoCantidad(l.cantidad)}</span>
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                    <path d="M5 12h13M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabecera {
+    padding-block: var(--e-8) var(--e-6);
+    background:
+      radial-gradient(60% 90% at 100% 0%, var(--celeste-100) 0%, rgb(224 238 251 / 0) 70%),
+      linear-gradient(180deg, var(--blanco) 0%, var(--celeste-50) 100%);
+  }
+
+  .cabecera h1 {
+    margin-bottom: var(--e-4);
+    font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+  }
+
+  .cabecera__buscador {
+    max-width: 620px;
+  }
+
+  .listado {
+    padding-block: var(--e-6) var(--e-10);
+    background: var(--niebla);
+  }
+
+  .grilla {
+    display: grid;
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .grilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grilla {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .localidad {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: var(--e-3);
+    color: var(--tinta);
+    text-decoration: none;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-1);
+    transition:
+      transform 240ms var(--salida),
+      box-shadow 240ms var(--salida);
+  }
+
+  .localidad:hover {
+    color: var(--tinta);
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 2px var(--azul),
+      var(--sombra-2);
+  }
+
+  .localidad__partido {
+    font-size: 0.9rem;
+    color: var(--tinta-tenue);
+  }
+
+  .localidad__nombre {
+    font-family: var(--letra-titulo);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .localidad__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--e-2);
+    font-weight: 600;
+    color: var(--azul-hondo);
+  }
+
+  .localidad__pie svg {
+    color: var(--azul);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

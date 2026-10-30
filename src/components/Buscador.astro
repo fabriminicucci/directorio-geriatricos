@@ -1,12 +1,19 @@
 ---
-// Buscador de localidades.
-// Sin JS: el formulario envía a /geriatricos/ (listado de todas las localidades).
-// <datalist> da un autocompletado nativo con las localidades del JSON (sin JS).
-// TODO (fase 3): JS que normaliza el texto y redirige a /geriatricos/[localidad]/.
-import { localidades } from '../lib/datos';
+// Buscador de localidades con autocompletado.
+// - Con JS: sugiere localidades mientras escribís (ignora mayúsculas y tildes), se maneja con
+//   flechas y Enter, y lleva a /geriatricos/[localidad]/. Si la localidad no está, avisa.
+// - Sin JS: el formulario envía a /geriatricos/, que lista todas las localidades.
+import { getLocalidades } from '../lib/datos';
+
+interface Props {
+  id?: string; // prefijo para los ids, por si hay más de un buscador en la misma página
+}
+
+const { id = 'buscador' } = Astro.props;
+const localidades = getLocalidades().map((l) => ({ nombre: l.nombre, slug: l.slug, partido: l.partido }));
 ---
 
-<form class="buscador" action="/geriatricos/" method="get" role="search">
+<form class="buscador" action="/geriatricos/" method="get" role="search" data-buscador>
   <div class="buscador__fila">
     <div class="buscador__campo">
       <svg class="buscador__icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -18,16 +25,21 @@ import { localidades } from '../lib/datos';
           stroke-linejoin="round"></path>
         <circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
       </svg>
-      <label for="buscador-localidad" class="buscador__label">¿En qué localidad buscás?</label>
+      <label for={`${id}-localidad`} class="buscador__label">¿En qué localidad buscás?</label>
       <input
-        id="buscador-localidad"
+        id={`${id}-localidad`}
         name="localidad"
         type="text"
-        list="buscador-opciones"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls={`${id}-sugerencias`}
+        aria-describedby={`${id}-mensaje`}
         autocomplete="off"
+        autocapitalize="words"
+        spellcheck="false"
         placeholder="Ej: Morón"
         maxlength="60"
-        aria-describedby="buscador-mensaje"
       />
     </div>
     <button class="boton buscador__boton" type="submit">
@@ -38,16 +50,167 @@ import { localidades } from '../lib/datos';
       Buscar
     </button>
   </div>
-  <datalist id="buscador-opciones">
-    {localidades.map((l) => <option value={l.nombre} />)}
-  </datalist>
-  {/* Acá aparecen los mensajes del buscador (lectores de pantalla los anuncian). */}
-  <p id="buscador-mensaje" class="buscador__mensaje" aria-live="polite"></p>
+
+  {/* Sugerencias: las arma el script de abajo. */}
+  <ul class="sugerencias" id={`${id}-sugerencias`} role="listbox" aria-label="Localidades sugeridas" hidden></ul>
+
+  {/* Mensajes del buscador (los anuncian los lectores de pantalla). */}
+  <p id={`${id}-mensaje`} class="buscador__mensaje" aria-live="polite" data-mensaje></p>
 </form>
+
+<script is:inline define:vars={{ localidades, id }}>
+  (function () {
+    var campo = document.getElementById(id + '-localidad');
+    var form = campo && campo.closest('[data-buscador]');
+    if (!form || form.dataset.listo) return;
+    form.dataset.listo = '1';
+
+    var input = campo;
+    var lista = form.querySelector('[role="listbox"]');
+    var mensaje = form.querySelector('[data-mensaje]');
+    var opciones = [];
+    var activa = -1;
+
+    // "Morón" y "moron" son lo mismo: sin tildes y en minúscula.
+    function normalizar(texto) {
+      return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    }
+
+    function ir(localidad) {
+      window.location.href = '/geriatricos/' + localidad.slug + '/';
+    }
+
+    function cerrar() {
+      lista.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      activa = -1;
+    }
+
+    function marcar(indice) {
+      activa = indice;
+      var items = lista.children;
+      for (var i = 0; i < items.length; i++) items[i].setAttribute('aria-selected', String(i === indice));
+      if (items[indice]) {
+        input.setAttribute('aria-activedescendant', items[indice].id);
+        items[indice].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    // Arma el nombre con la parte escrita en negrita (las posiciones coinciden letra por letra).
+    function nombreResaltado(nombre, consulta) {
+      var plano = nombre.split('').map(normalizar).join('');
+      var desde = plano.indexOf(consulta);
+      var span = document.createElement('span');
+      span.className = 'sugerencias__nombre';
+      if (desde < 0) {
+        span.textContent = nombre;
+        return span;
+      }
+      var fuerte = document.createElement('strong');
+      fuerte.textContent = nombre.slice(desde, desde + consulta.length);
+      span.append(nombre.slice(0, desde), fuerte, nombre.slice(desde + consulta.length));
+      return span;
+    }
+
+    function actualizar() {
+      mensaje.textContent = '';
+      var consulta = normalizar(input.value.trim());
+      if (!consulta) return cerrar();
+
+      opciones = localidades
+        .filter(function (l) {
+          return normalizar(l.nombre).indexOf(consulta) !== -1;
+        })
+        .sort(function (a, b) {
+          // Primero las que empiezan con lo escrito.
+          var ea = normalizar(a.nombre).indexOf(consulta) === 0 ? 0 : 1;
+          var eb = normalizar(b.nombre).indexOf(consulta) === 0 ? 0 : 1;
+          return ea - eb;
+        });
+
+      if (!opciones.length) return cerrar();
+
+      lista.replaceChildren();
+      opciones.forEach(function (l, i) {
+        var item = document.createElement('li');
+        item.id = id + '-opcion-' + i;
+        item.setAttribute('role', 'option');
+        item.className = 'sugerencias__item';
+        var partido = document.createElement('span');
+        partido.className = 'sugerencias__partido';
+        partido.textContent = 'Partido de ' + l.partido;
+        item.append(nombreResaltado(l.nombre, consulta), partido);
+        // mousedown evita que el campo pierda el foco antes del clic.
+        item.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+        });
+        item.addEventListener('click', function () {
+          ir(l);
+        });
+        item.addEventListener('mousemove', function () {
+          if (activa !== i) marcar(i);
+        });
+        lista.append(item);
+      });
+
+      lista.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      marcar(0); // la primera opción queda resaltada
+    }
+
+    input.addEventListener('input', actualizar);
+    input.addEventListener('focus', function () {
+      if (input.value.trim()) actualizar();
+    });
+    input.addEventListener('blur', cerrar);
+
+    input.addEventListener('keydown', function (e) {
+      var abierta = !lista.hidden && opciones.length;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!abierta) return actualizar();
+        var paso = e.key === 'ArrowDown' ? 1 : -1;
+        marcar((activa + paso + opciones.length) % opciones.length);
+      } else if (e.key === 'Escape' && abierta) {
+        e.preventDefault();
+        cerrar();
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var escrito = input.value.trim();
+      var consulta = normalizar(escrito);
+
+      if (!consulta) {
+        mensaje.textContent = 'Escribí una localidad, por ejemplo Morón.';
+        input.focus();
+        return;
+      }
+      if (!lista.hidden && opciones[activa]) return ir(opciones[activa]);
+
+      var exacta = localidades.find(function (l) {
+        return normalizar(l.nombre) === consulta || l.slug === consulta.replace(/\s+/g, '-');
+      });
+      if (exacta) return ir(exacta);
+
+      cerrar();
+      var nombres = localidades.map(function (l) {
+        return l.nombre;
+      });
+      var ultimo = nombres.pop();
+      mensaje.textContent =
+        'Todavía no tenemos geriátricos en «' + escrito + '». Por ahora estamos en ' +
+        (nombres.length ? nombres.join(', ') + ' y ' : '') + ultimo + '.';
+    });
+  })();
+</script>
 
 <style>
   /* Radio concéntrico: panel (28) = campo (14) + padding (14). */
   .buscador {
+    position: relative; /* referencia para la lista de sugerencias */
     background: var(--blanco);
     border-radius: var(--radio-panel);
     padding: 0.875rem;
@@ -131,6 +294,60 @@ import { localidades } from '../lib/datos';
     min-height: 60px;
     padding-inline: 2rem;
     font-size: 1.05rem;
+  }
+
+  /* ——— Sugerencias ——— */
+  .sugerencias {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    max-height: 18rem;
+    margin: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-3);
+  }
+
+  .sugerencias[hidden] {
+    display: none;
+  }
+
+  /* Los items se crean con JS: necesitan :global para recibir estos estilos. */
+  .sugerencias :global(.sugerencias__item) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e-2);
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radio-chico);
+    cursor: pointer;
+    transition: background-color 120ms var(--salida);
+  }
+
+  .sugerencias :global(.sugerencias__item[aria-selected='true']) {
+    background: var(--celeste-50);
+  }
+
+  .sugerencias :global(.sugerencias__nombre) {
+    font-size: 1.05rem;
+    color: var(--tinta-suave);
+  }
+
+  .sugerencias :global(.sugerencias__nombre strong) {
+    font-weight: 700;
+    color: var(--tinta);
+  }
+
+  .sugerencias :global(.sugerencias__partido) {
+    font-size: 0.875rem;
+    color: var(--tinta-tenue);
+    white-space: nowrap;
   }
 
   .buscador__mensaje:empty {

@@ -51,7 +51,8 @@ import fondo from '../assets/fondo-inicio.jpg';
     position: relative;
     isolation: isolate;
     display: grid;
-    overflow: hidden;
+    /* Solo recorta a los costados: la lista de sugerencias del buscador puede salir por abajo. */
+    overflow-x: clip;
     background:
       radial-gradient(60% 60% at 0% 100%, var(--celeste-100) 0%, rgb(224 238 251 / 0) 70%),
       linear-gradient(180deg, var(--blanco) 0%, var(--celeste-50) 100%);
