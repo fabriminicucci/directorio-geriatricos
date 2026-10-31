@@ -1,9 +1,10 @@
 ---
-// Inicio: título principal y buscador (con la foto de fondo fundida en celeste), "Cómo funciona" y "Contacto".
+// Inicio: título principal y buscador (con la foto de fondo fundida en celeste), "Cómo funciona", "Quiénes somos" y "Contacto".
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Buscador from '../components/Buscador.astro';
 import ComoFunciona from '../components/ComoFunciona.astro';
+import QuienesSomos from '../components/QuienesSomos.astro';
 import Contacto from '../components/Contacto.astro';
 import { SITE } from '../config/site';
 // Foto: Vitaly Gariev en Unsplash (Licencia Unsplash, uso comercial gratuito).
@@ -42,6 +43,8 @@ import fondo from '../assets/fondo-inicio.jpg';
   </section>
 
   <ComoFunciona />
+
+  <QuienesSomos />
 
   <Contacto />
 </Base>
